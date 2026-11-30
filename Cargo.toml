@@ -11,6 +11,11 @@ license = "MIT"
 repository = "https://github.com/FurFactory/ProtoStack"
 rust-version = "1.85"
 
+[workspace.dependencies]
+bitflags = { version = "2", default-features = false }
+crc = { version = "3.2", default-features = false }
+thiserror = { version = "2", default-features = false }
+
 [workspace.lints.rust]
 unsafe_code = "forbid"
 missing_debug_implementations = "warn"

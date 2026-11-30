@@ -10,6 +10,8 @@ rust-version.workspace = true
 [dependencies]
 bitflags = { workspace = true }
 crc = { workspace = true }
+heapless = { workspace = true }
+serde = { workspace = true }
 thiserror = { workspace = true }
 
 [lints]

@@ -8,7 +8,10 @@
 
 pub mod error;
 pub mod hid;
+pub mod manifest;
 pub mod packet;
+pub mod parts;
+pub mod types;
 
 pub use error::ProtocolError;
 pub use hid::{
@@ -16,10 +19,25 @@ pub use hid::{
     HID_VENDOR_USAGE, HID_VENDOR_USAGE_PAGE, HidChunker, HidReassembler, body_from_report,
     chunk_count_for_len, report_from_body,
 };
+pub use manifest::{
+    ColorOrder, DisplayLayout, ESP32S3_MAX_PIN, HardwareManifest, ManifestError, PanelConfig,
+    PanelDriver, PanelRotation, PinAssignment, PinSignal, TEENSY41_BREADBOARD_BUTTON_PINS,
+    TEENSY41_MAX_PIN, TEENSY41_SMARTLED_BUTTON_PINS,
+};
 pub use packet::{
     AUTH_MIC_SIZE, CRC16_SIZE, Domain, HEADER_SIZE, MAX_FRAME_SIZE, MAX_PAYLOAD_SIZE,
     MIN_FRAME_SIZE, NodeId, Opcode, PACKET_CRC16, PacketFlags, PacketHeader, PacketView,
     decode_raw_packet, encode_raw_packet,
+};
+pub use parts::{
+    ControlWidget, MAX_PART_ACTIONS, MAX_PART_CONTROLS, MAX_PART_EVENTS, PartActionDescriptor,
+    PartControlDescriptor, PartEventDescriptor, PartKind, ProtoPartDescriptor, SignalValueKind,
+};
+pub use types::{
+    BoardPreset, CapabilityFlags, DEFAULT_POWER_BUDGET_MA, FaceId, MAX_BUTTON_NAME_BYTES,
+    MAX_BUTTONS, MAX_FACE_NAME_BYTES, MAX_FACES, MAX_FAULT_ENTRIES, MAX_HELMET_NAME_BYTES,
+    MAX_LABEL_BYTES, MAX_PANELS, MAX_PART_NAME_BYTES, MAX_PARTS, MAX_PIN_ASSIGNMENTS,
+    MAX_POWER_BUDGET_MA, MIN_POWER_BUDGET_MA, McuKind, Rgb8, SemVer,
 };
 
 /// Current `ProtoSpeak` wire protocol version (4-bit field in header byte 0).

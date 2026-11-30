@@ -17,6 +17,7 @@
 
 use bitflags::bitflags;
 use crc::{CRC_16_IBM_3740, Crc};
+use serde::{Deserialize, Serialize};
 
 use crate::PROTOCOL_VERSION;
 use crate::error::ProtocolError;
@@ -95,7 +96,7 @@ impl PacketFlags {
 }
 
 /// Logical node address in the `ProtoSpeak` network.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct NodeId(pub u16);
 
 impl NodeId {

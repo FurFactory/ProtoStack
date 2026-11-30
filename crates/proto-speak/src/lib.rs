@@ -9,8 +9,11 @@
 pub mod error;
 pub mod hid;
 pub mod manifest;
+pub mod mesh;
+pub mod messages;
 pub mod packet;
 pub mod parts;
+pub mod profile;
 pub mod types;
 
 pub use error::ProtocolError;
@@ -24,6 +27,17 @@ pub use manifest::{
     PanelDriver, PanelRotation, PinAssignment, PinSignal, TEENSY41_BREADBOARD_BUTTON_PINS,
     TEENSY41_MAX_PIN, TEENSY41_SMARTLED_BUTTON_PINS,
 };
+pub use mesh::{
+    SOCIAL_BEACON_BYTES, SOCIAL_BEACON_NAME_BYTES, SocialBeacon, SocialMode, SuitSyncState,
+};
+pub use messages::{
+    AckStatus, BOOTLOADER_JUMP_MAGIC, BootloaderJumpRequest, CommitFlashRequest,
+    CommitFlashResponse, FaultCode, FaultEntry, FaultLogResponse, FlashSlot, HelloRequest,
+    HelloResponse, MAX_HELLO_PARTS, MAX_UPLOAD_CHUNK_BYTES, PanelIdentifyRequest,
+    PreviewStateRequest, ProfileUploadRequest, SetManifestRequest, SnapshotCommand,
+    SnapshotResponse, StatusCode, TelemetryFrame, TelemetrySubRequest, UploadAck, UploadTarget,
+    VirtualButtonEvent, decode_message, decode_payload, encode_message,
+};
 pub use packet::{
     AUTH_MIC_SIZE, CRC16_SIZE, Domain, HEADER_SIZE, MAX_FRAME_SIZE, MAX_PAYLOAD_SIZE,
     MIN_FRAME_SIZE, NodeId, Opcode, PACKET_CRC16, PacketFlags, PacketHeader, PacketView,
@@ -32,6 +46,10 @@ pub use packet::{
 pub use parts::{
     ControlWidget, MAX_PART_ACTIONS, MAX_PART_CONTROLS, MAX_PART_EVENTS, PartActionDescriptor,
     PartControlDescriptor, PartEventDescriptor, PartKind, ProtoPartDescriptor, SignalValueKind,
+};
+pub use profile::{
+    AssetKind, BuiltInFace, ButtonAction, ButtonConfig, DEFAULT_HOLD_MS, FaceEntry,
+    PROFILE_SCHEMA_VERSION, ProfileConfig,
 };
 pub use types::{
     BoardPreset, CapabilityFlags, DEFAULT_POWER_BUDGET_MA, FaceId, MAX_BUTTON_NAME_BYTES,

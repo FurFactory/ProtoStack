@@ -57,4 +57,10 @@ pub enum ProtocolError {
     /// Incoming frame exceeds the `HidReassembler` buffer capacity.
     #[error("HID frame length {required} exceeds reassembler capacity {capacity}")]
     HidReassemblyOverflow { required: usize, capacity: usize },
+    /// Postcard payload serialization failed (e.g. buffer too small).
+    #[error("payload serialization failed")]
+    SerializationFailed,
+    /// Postcard payload deserialization failed (malformed or truncated payload).
+    #[error("payload deserialization failed")]
+    DeserializationFailed,
 }

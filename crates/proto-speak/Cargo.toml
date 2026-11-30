@@ -11,6 +11,7 @@ rust-version.workspace = true
 bitflags = { workspace = true }
 crc = { workspace = true }
 heapless = { workspace = true }
+postcard = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
 

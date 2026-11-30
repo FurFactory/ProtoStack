@@ -1,0 +1,11 @@
+[package]
+name = "proto-speak"
+description = "Shared no_std binary wire protocol for ProtoStack USB WebHID, intra-suit mesh, and social beacons"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
